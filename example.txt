@@ -1,0 +1,22 @@
+-: agent.py :-
+You: create hello.py that prints hi, then run it
+
+  tool: write_file({'path': 'hello.py', 'content': 'print("hi")'})
+  Write 'hello.py'? [y/N] y
+  tool: run_command({'command': 'python hello.py'})
+  Run 'python hello.py'? [y/N] y
+
+Agent: I created hello.py and ran it. It printed "hi".
+
+
+-: react-agent.py :-
+You: what is (125 * 8) / 4?
+
+Thought: I should use the calculator.
+Action: calculator
+Action Input: (125 * 8) / 4
+Observation: 250.0
+
+Thought: I have the result.
+
+Agent: 250
